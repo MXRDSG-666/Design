@@ -1,0 +1,146 @@
+/* css/style.css */
+
+:root {
+    --bg-color: #f5f1e7; /* 宣纸米黄底色 */
+    --text-main: #3e3c38; /* 墨水深灰，比纯黑更柔和 */
+    --accent-gold: #c04851; /* 宫墙红/朱砂红，代替之前的金色 */
+    --accent-green: #5c7a29; /* 松花绿 */
+    --panel-bg: rgba(255, 255, 255, 0.6); /* 面板半透明留白 */
+    --border-color: rgba(192, 72, 81, 0.3); /* 红色半透明边框 */
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100vw; height: 100vh;
+    background-color: var(--bg-color); color: var(--text-main);
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'STZhongsong', serif; /* 增加中宋体后备，更有古风 */
+    overflow: hidden; 
+}
+
+/* --- 主容器布局 --- */
+#app {
+    width: 100%; height: 100%; position: relative;
+    /* 淡淡的径向渐变，模拟纸张边缘泛黄的效果 */
+    background: radial-gradient(circle at center, #fdfbf7 0%, #ece6d8 100%);
+    display: flex; flex-direction: row; 
+    padding: 40px 60px; box-sizing: border-box;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+#app.home-layout {
+    flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+
+/* 左右分栏面板 */
+.panel-left {
+    flex: 3; display: flex; flex-direction: column; justify-content: center;
+    padding-right: 50px; border-right: 1px solid var(--border-color);
+}
+.panel-right {
+    flex: 7; display: flex; align-items: center; justify-content: center;
+    padding-left: 50px; position: relative;
+}
+
+/* 文本排版 */
+h1 { 
+    color: var(--accent-gold); font-size: 42px; margin-bottom: 20px; 
+    letter-spacing: 4px; font-weight: bold; border-bottom: 2px solid var(--accent-gold);
+    padding-bottom: 10px; display: inline-block;
+}
+p { font-size: 18px; line-height: 2; color: #555; margin-bottom: 40px; text-align: justify; }
+
+/* 图表容器 */
+.chart-box {
+    width: 100%; height: 85%; background: var(--panel-bg); 
+    border-radius: 8px; 
+    /* 改为外阴影，模拟纸张浮雕感 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* 按钮组与交互控件 */
+.btn-group { display: flex; gap: 20px; margin-top: 20px; }
+button {
+    background-color: transparent; color: var(--accent-gold);
+    border: 1px solid var(--accent-gold); padding: 12px 30px; border-radius: 4px;
+    font-size: 18px; cursor: pointer; transition: all 0.3s ease; letter-spacing: 2px;
+}
+button:hover { 
+    background-color: var(--accent-gold); color: #fff; 
+    box-shadow: 0 4px 15px rgba(192, 72, 81, 0.3); transform: translateY(-2px);
+}
+.control-panel {
+    background: rgba(255,255,255,0.5); padding: 25px; border-radius: 8px; 
+    margin-bottom: 30px; border: 1px dashed var(--accent-gold);
+}
+.control-item { margin-bottom: 20px; display: flex; flex-direction: column; }
+.control-item label { color: #333; margin-bottom: 10px; font-size: 16px; font-weight: bold; }
+select, input[type="range"] { 
+    background: #fff; color: var(--text-main); 
+    border: 1px solid var(--border-color); padding: 8px; font-size: 16px; outline: none;
+}
+
+/* 装饰角：改为更细致的红色线框 */
+.decor-corner { position: absolute; width: 40px; height: 40px; border: 1px solid var(--accent-gold); }
+.tl { top: 30px; left: 30px; border-right: none; border-bottom: none; }
+.br { bottom: 30px; right: 30px; border-left: none; border-top: none; }
+/* --- 首页专属：十字放射状导航枢纽布局 --- */
+.nav-hub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px; /* 控制左右列与中心的间距 */
+    margin-top: 50px;
+    width: 100%;
+}
+
+.nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* 控制上下按钮的间距 */
+}
+
+/* 侧边普通跳转按钮 */
+.btn-hub {
+    width: 180px;
+    height: 60px;
+    font-size: 20px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* 中心 AI 专属印章按钮 */
+.btn-center-ai {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%; /* 圆形印章 */
+    background-color: var(--accent-gold);
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    border: 4px double #f5f1e7;
+    box-shadow: 0 0 0 4px var(--accent-gold), 0 10px 30px rgba(192, 72, 81, 0.4);
+    cursor: pointer;
+    transition: all 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    letter-spacing: 4px;
+}
+
+.btn-center-ai:hover {
+    transform: rotate(90deg) scale(1.1); /* 悬浮时带有印章旋转特效 */
+    box-shadow: 0 0 0 4px var(--accent-gold), 0 15px 40px rgba(192, 72, 81, 0.6);
+}

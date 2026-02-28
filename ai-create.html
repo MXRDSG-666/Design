@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成营造法式 - 榫卯山河</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app">
+    <div class="decor-corner tl"></div><div class="decor-corner br"></div>
+    <div class="panel-left">
+        <h1>生成营造法式</h1>
+        <p>传承不仅是记录，更是创造。设定你的参数，系统将基于古代建筑数据库，演算并生成你的专属蓝图。</p>
+        <div class="control-panel">
+            <div class="control-item">
+                <label>选择建筑形态：</label>
+                <select id="buildType">
+                    <option>北方民居庭院</option><option>江南园林水榭</option><option>官府衙署大堂</option>
+                </select>
+            </div>
+            <div class="control-item">
+                <label>顶部规制设定：</label>
+                <select id="roofType">
+                    <option>硬山顶 (平民阶层)</option><option>歇山顶 (官宦阶层)</option><option>庑殿顶 (皇家专属)</option>
+                </select>
+            </div>
+            <div class="control-item">
+                <label>面阔间数设定：<span id="sizeVal" style="color:var(--accent-gold); margin-left:10px; font-weight:bold;">5间</span></label>
+                <input type="range" min="3" max="11" step="2" value="5" oninput="document.getElementById('sizeVal').innerText=this.value+'间'">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button onclick="window.location.href='index.html'">← 返回营造总览</button>
+            <button onclick="generateAI()" style="background: var(--accent-gold); color:#fff;">开始 AI 演算</button>
+        </div>
+    </div>
+    <div class="panel-right">
+        <div class="chart-box" id="ai-result" style="display:flex; align-items:center; justify-content:center; flex-direction:column; background: rgba(192,72,81,0.05); border: 1px dashed var(--accent-gold);">
+            <span style="color: var(--accent-gold); font-size: 60px; margin-bottom: 20px;">◩</span>
+            <p id="ai-text" style="text-align: center; font-size: 20px;">等待输入营造参数...</p>
+        </div>
+    </div>
+</div>
+
+<script src="js/charts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
